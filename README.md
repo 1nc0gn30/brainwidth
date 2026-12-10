@@ -1,83 +1,54 @@
-# BrainBandwidth
+# BrainBandwidth (`brainwidth`)
 
-BrainBandwidth is an AI-assisted cognitive load planner that helps people organize tasks around mental energy, avoid overload, and plan sustainable workdays.
+React, Express, and SQLite cognitive load planner using Gemini to schedule tasks around daily mental energy.
 
-Live domain: `https://brainwidth.757tech.pro`
-Author: `Tech Pro`
+## What It Does
 
-## Features
+- Generates AI-backed daily insights from your task load using Gemini (`@google/genai`, `src/services/ai.ts`) with optional personal `GEMINI_API_KEY` support.
+- Tracks and visualizes cognitive bandwidth across day, week, month, and year views (`BandwidthChart.tsx`, `BrainStatus.tsx`, `recharts`).
+- Supports calendar scheduling, recurring tasks, focus timer sessions, local task import/export, and waitlist signups (`CalendarView.tsx`, `TaskCard.tsx`, `TaskForm.tsx`, `FocusTimer.tsx`, `WaitlistModal.tsx`).
+- Runs an Express (`server.ts`) and `better-sqlite3` (`usage.db`) backend proxy for AI calls and rate limiting.
+- Includes Netlify deployment configuration (`netlify.toml` with security headers and SPA fallback) and SEO/social metadata configured for `https://brainwidth.757tech.pro`.
 
-- AI-backed daily insights from your task load
-- Bandwidth-aware planning by day, week, month, and year
-- Calendar and recurring task support
-- Focus mode for active tasks
-- Import/export for local task data
-- Optional personal Gemini API key support
+## Tech Stack & Structure
 
-## Tech Stack
+- **Frontend**: React `19.0.0`, TypeScript `~5.8.2`, Vite `6.2.0`, Tailwind CSS `4.1.14`, `recharts` `^3.8.0`, `date-fns` `^4.1.0`, `motion`, `lucide-react`
+- **Backend & Storage**: `express` `^4.21.2`, `better-sqlite3` `^12.4.1` (`usage.db`), `@google/genai` `^1.29.0`, `dotenv`, `tsx`
 
-- React 19 + TypeScript
-- Vite 6
-- Tailwind CSS 4
-- Express + better-sqlite3 (AI/rate-limit API proxy)
+| Path | Purpose |
+| --- | --- |
+| `server.ts`, `usage.db` | Express API proxy and SQLite usage/rate-limit database |
+| `src/App.tsx`, `src/types.ts`, `src/lib/utils.ts` | Core planner state, types, and utility helpers |
+| `src/services/ai.ts` | Gemini API client integration |
+| `src/components/` | `BandwidthChart`, `BrainStatus`, `CalendarView`, `FocusTimer`, `TaskCard`, `TaskForm`, `WaitlistModal` |
+| `public/`, `index.html`, `netlify.toml` | Icons, `robots.txt`, `sitemap.xml`, `og-image.png`, and Netlify config |
+| `.env.example` | Environment variable template for `GEMINI_API_KEY` |
 
-## Local Development
+## Quickstart
 
-Prerequisites:
-
-- Node.js 20+
-- npm 10+
-
-Setup:
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Create a local env file and set your key:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Set `GEMINI_API_KEY` in `.env.local`.
-3. Start development server:
-   ```bash
-   npm run dev
-   ```
-
-## Build and Preview
-
-Build production assets:
+1. Clone the repository and install dependencies (Node.js 20+ and npm 10+):
 
 ```bash
-npm run build
+git clone https://github.com/1nc0gn30/brainwidth.git
+cd brainwidth
+npm install
 ```
 
-Preview the static build:
+2. Create `.env.local` from `.env.example` and configure `GEMINI_API_KEY`:
 
 ```bash
+cp .env.example .env.local
+```
+
+3. Start the Express + Vite development server (`tsx server.ts`), or lint, build (`dist/`), and preview:
+
+```bash
+npm run dev
+npm run lint
+npm run build
 npm run preview
 ```
 
-## Netlify Deployment
+---
 
-This project includes `netlify.toml` with:
-
-- Build command: `npm run build`
-- Publish directory: `dist`
-- SPA redirect: `/* -> /index.html` (200)
-- Basic security headers
-
-After connecting the repo to Netlify, deploys should work without extra config.
-
-## SEO and Social Metadata
-
-SEO assets are configured for `https://brainwidth.757tech.pro`:
-
-- Canonical + Open Graph + Twitter tags in `index.html`
-- `public/robots.txt`
-- `public/sitemap.xml`
-- `public/site.webmanifest`
-- Favicon/app icons in `public/`
-- OG image: `public/og-image.png`
-
-If you want the OG image to be a real deploy preview screenshot, replace `public/og-image.png` with a 1200x630 capture from the live preview URL.
+Engineered by Neal Frazier Tech ([@1nc0gn30](https://github.com/1nc0gn30)) • [NullAI Platform](https://nullai.tech)
